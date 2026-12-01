@@ -92,8 +92,18 @@ python tools/analyze_run.py --run-dir runs/lejepa_cifar10
 python bench/run_benchmarks.py
 ```
 
-The C/CUDA side is built with CMake (`cmake -S . -B build -DUSE_CUDA=ON`), but
-`csrc/` is still a skeleton.
+The C/CUDA side is built with CMake and consumes the pinned `wok` submodule at
+`external/wok` (`git submodule update --init --recursive`, then
+`cmake -S . -B build -DUSE_CUDA=ON`). `csrc/` is still a skeleton, but it builds
+`wok_smoke`, which checks the submodule link, runtime resolution, an arena, a
+matmul, and an exact parity comparison:
+
+```bash
+git submodule update --init --recursive
+cmake -S . -B build -DUSE_CUDA=ON
+cmake --build build --target wok_smoke
+ctest --test-dir build -R wok_smoke --output-on-failure
+```
 
 ## Experiments
 
@@ -106,7 +116,7 @@ The first LeWM implementation/parity experiment is
 ## Layout
 
 ```
-csrc/       C and CUDA code (skeleton)
+csrc/       C and CUDA code (wok-enabled skeleton)
 pysrc/      PyTorch ground truth and benchmark baselines
 tests/      pytest suite and reference dumps
 tools/      reference-dump and diagnostic scripts

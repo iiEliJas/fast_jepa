@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.18 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.21 FATAL_ERROR)
 
 project(fastJEPA
   VERSION 0.1.0
@@ -32,6 +32,28 @@ endif()
 add_compile_options(-Wall -Wextra)
 
 include_directories(csrc tests)
+
+# ---------------------------------------------------------------------------
+# wok core (git submodule at external/wok)
+# ---------------------------------------------------------------------------
+if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/external/wok/CMakeLists.txt")
+  message(FATAL_ERROR
+    "external/wok is missing or empty. Initialize submodules first:\n"
+    "  git submodule update --init --recursive")
+endif()
+
+# wok is a subdirectory: it only builds the library, and USE_CUDA selects its
+# backend.  The FORCE keeps a stale wok backend out of the cache when the
+# option is toggled.
+set(WOK_WITH_CUDA ${USE_CUDA} CACHE BOOL "" FORCE)
+add_subdirectory(external/wok)
+
+include(CTest)
+if(BUILD_TESTING)
+  add_executable(wok_smoke csrc/smoke/wok_smoke.c)
+  target_link_libraries(wok_smoke PRIVATE wok::wok)
+  add_test(NAME wok_smoke COMMAND wok_smoke)
+endif()
 
 # Placeholder: add sources as implemented.
 # add_executable(fastjepa csrc/main.c)

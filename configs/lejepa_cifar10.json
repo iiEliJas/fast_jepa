@@ -1,7 +1,7 @@
 {
   "dataset": "cifar10",
   "data_root": "data",
-  "download": true,
+  "download": false,
   "img_size": 32,
   "patch_size": 4,
   "embed_dim": 192,
@@ -21,7 +21,7 @@
   "pred_reduction": "mean_over_k",
   "sigreg_mode": "per_view",
   "batch_size": 128,
-  "epochs": 100,
+  "epochs": 400,
   "lr": 0.002,
   "wd": 0.05,
   "probe_lr": 0.001,
@@ -35,5 +35,5 @@
   "log_every": 50,
   "diag_batches": 4,
   "nan_guard": true,
-  "save_every": 10
+  "save_every": 50
 }

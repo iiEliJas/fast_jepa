@@ -1,0 +1,3 @@
+[submodule "external/wok"]
+	path = external/wok
+	url = https://github.com/iiEliJas/wok.git
